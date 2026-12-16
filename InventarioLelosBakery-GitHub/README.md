@@ -20,11 +20,7 @@ En otros sistemas, los datos se guardan en `data/db.json` junto a la aplicación
 ## Publicar como página web
 GitHub puede guardar el ZIP como un archivo, pero no lo descomprime ni ejecuta. Descarga y extrae el ZIP en tu computador, crea un repositorio en GitHub y sube los archivos y carpetas que contiene (por ejemplo, con GitHub Desktop).
 
-Esta aplicación necesita Node.js y su servidor Express, así que GitHub Pages no puede ejecutarla. Para publicarla desde GitHub, conecta el repositorio a un servicio para aplicaciones Node como Render y configura:
-- Comando de construcción: `npm install`
-- Comando de inicio: `npm start`
-- Variable secreta `APP_PASSWORD`: `12345`
-- Disco persistente montado en `/var/data` y variable `INVENTORY_DATA_DIR=/var/data`
+Esta aplicación necesita Node.js y su servidor Express, así que GitHub Pages no puede ejecutarla. El archivo `render.yaml` incluido configura un servicio web Node y su disco persistente. Para publicarla, sube el proyecto a GitHub, en Render elige **New > Blueprint**, conecta el repositorio y escribe `12345` cuando Render solicite el valor de `APP_PASSWORD`. Render publicará la app y te dará la dirección web.
 
 El disco persistente de Render requiere un servicio de pago; los servicios gratuitos no conservan el archivo del inventario cuando se reinician. Consulta [la documentación de discos persistentes de Render](https://render.com/docs/disks) antes de publicar.
 

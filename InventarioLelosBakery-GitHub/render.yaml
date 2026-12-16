@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: inventario-lelos-bakery
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: APP_PASSWORD
+        sync: false
+      - key: INVENTORY_DATA_DIR
+        value: /var/data
+    disk:
+      name: inventory-data
+      mountPath: /var/data
+      sizeGB: 1
